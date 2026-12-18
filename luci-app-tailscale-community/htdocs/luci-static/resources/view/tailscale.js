@@ -16,6 +16,7 @@ const callSetupFirewall = rpc.declare({ object: 'tailscale', method: 'setup_fire
 const callGetLogs = rpc.declare({ object: 'tailscale', method: 'get_logs' });
 const callSetServiceEnabled = rpc.declare({ object: 'tailscale', method: 'set_service_enabled', params: ['enabled'] });
 const callGetFirewallStatus = rpc.declare({ object: 'tailscale', method: 'get_firewall_status' });
+const callGetDerpRegions = rpc.declare({ object: 'tailscale', method: 'get_derp_regions' });
 const callGetUpdateInfo = rpc.declare({ object: 'tailscale', method: 'get_update_info' });
 const callStartUpdate = rpc.declare({ object: 'tailscale', method: 'start_update' });
 const callGetUpdateStatus = rpc.declare({ object: 'tailscale', method: 'get_update_status' });
@@ -102,7 +103,6 @@ const daemonConf = [
 	[form.Flag, 'daemon_reduce_memory', _('(Experimental) Reduce Memory Usage'), _('Enabling this option can reduce memory usage, but it may sacrifice some performance (set GOGC=10).'), { rmempty: false }]
 ];
 
-const derpMapUrl = 'https://controlplane.tailscale.com/derpmap/default';
 let regionCodeMap = {};
 
 // this function copy from luci-app-frpc. thx
@@ -486,51 +486,10 @@ function formatLastSeen(d) {
 }
 
 async function initializeRegionMap() {
-	const cacheKey = 'tailscale_derp_map_cache';
-	const ttl = 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
-
-	try {
-		const cachedItem = localStorage.getItem(cacheKey);
-		if (cachedItem) {
-			const cached = JSON.parse(cachedItem);
-			// Check if the cached data is still valid (not expired)
-			if (Date.now() - cached.timestamp < ttl) {
-				regionCodeMap = cached.data;
-				return;
-			}
-		}
-	} catch (e) {
-		notifyTimed(null, [ E('p', _('Error reading cached DERP region map: %s').format(e.message || _('Unknown error'))) ], 7000, 'error');
-	}
-
-	// If no valid cache, fetch from the network
-	try {
-		const response = await fetch(derpMapUrl);
-		if (!response.ok) {
-			return;
-		}
-		const data = await response.json();
-		const newRegionMap = {};
-		for (const regionId in data.Regions) {
-			const region = data.Regions[regionId];
-			const code = (region.RegionCode || '').toLowerCase();
-			const name = region.RegionName || region.RegionCode || `Region ${regionId}`;
-			newRegionMap[code] = name;
-		}
-		regionCodeMap = newRegionMap;
-
-		// Save the newly fetched data to the cache
-		try {
-			const itemToCache = {
-				timestamp: Date.now(),
-				data: regionCodeMap
-			};
-			localStorage.setItem(cacheKey, JSON.stringify(itemToCache));
-		} catch (e) {
-			notifyTimed(null, [ E('p', _('Error caching DERP region map: %s').format(e.message || _('Unknown error'))) ], 7000, 'error');
-		}
-	} catch (error) {
-		notifyTimed(null, [ E('p', _('Error fetching DERP region map: %s').format(error.message || _('Unknown error'))) ], 7000, 'error');
+	const res = await callGetDerpRegions().catch(function() { return null; });
+	const regions = res?.regions;
+	if (regions && Object.keys(regions).length > 0) {
+		regionCodeMap = regions;
 	}
 }
 

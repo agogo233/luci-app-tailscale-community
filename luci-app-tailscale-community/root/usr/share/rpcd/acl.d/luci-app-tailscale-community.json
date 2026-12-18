@@ -10,6 +10,7 @@
 					"get_groups",
 					"get_logs",
 					"get_firewall_status",
+					"get_derp_regions",
 					"get_update_info",
 					"get_update_status"
 				]

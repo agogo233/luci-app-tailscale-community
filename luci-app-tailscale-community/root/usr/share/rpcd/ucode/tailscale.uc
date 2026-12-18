@@ -679,4 +679,23 @@ methods.get_logs = {
 	}
 };
 
+methods.get_derp_regions = {
+	call: function() {
+		let regions = {};
+		let result = exec('tailscale debug derp-map');
+		if (result.code == 0 && length(result.stdout) > 0) {
+			try {
+				let map = json(join('', result.stdout));
+				for (let regionId in map.Regions) {
+					let region = map.Regions[regionId];
+					let code = (region?.RegionCode || '').toLowerCase();
+					if (code == '') continue;
+					regions[code] = region.RegionName || region.RegionCode;
+				}
+			} catch (e) { /* keep the empty map */ }
+		}
+		return { regions: regions };
+	}
+};
+
 return { 'tailscale': methods };
