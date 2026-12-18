@@ -69,6 +69,12 @@ Note: This application uses `ucode` as the backend server. Older versions of Ope
   - Set a custom MTU for problematic networks.
   - Enable a memory reduction mode for resource-constrained devices.
 
+- **Self-Update** (x86_64 only):
+  - When Tailscale is not installed, the status page offers a one-click **Install Tailscale** button.
+  - The **Update** tab checks the latest release of the `agogo233/tailscale` fork and installs it with one click.
+  - A background worker handles the update: download, ELF validation, backup, atomic replacement and a version self-check that rolls back automatically on failure.
+  - A **Restart Service** button activates the new binaries; note that updating the `tailscale` package with the system package manager may restore an older version.
+
 ## Screenshots
 
 **Status Page**

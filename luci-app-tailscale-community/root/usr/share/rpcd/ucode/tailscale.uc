@@ -33,6 +33,33 @@ function shell_quote(s) {
 	return "'" + replace(s, "'", "'\\''") + "'";
 }
 
+const UPDATE_REPO = 'agogo233/tailscale';
+
+function version_parts(v) {
+	if (v == null || v == '') return null;
+	let base = split(v, '-')[0];
+	let parts = split(base, '.');
+	if (length(parts) < 3) return null;
+	let out = [];
+	for (let i = 0; i < 3; i++) {
+		let n = int(parts[i]);
+		if (n == 0 && parts[i] != '0') return null;
+		push(out, n);
+	}
+	return out;
+}
+
+function version_gte(a, b) {
+	let av = version_parts(a);
+	let bv = version_parts(b);
+	if (av == null || bv == null) return false;
+	for (let i = 0; i < 3; i++) {
+		if (av[i] > bv[i]) return true;
+		if (av[i] < bv[i]) return false;
+	}
+	return true;
+}
+
 const methods = {};
 
 methods.get_status = {
@@ -510,6 +537,127 @@ methods.get_firewall_status = {
 		} catch (e) {
 			return { success: true, state: 'unknown', step: '', message: 'Unreadable job state: ' + e, run_id: 0 };
 		}
+	}
+};
+
+methods.get_update_info = {
+	call: function() {
+		let info = {
+			arch_supported: false,
+			installed: false,
+			local_version: '',
+			remote_version: '',
+			update_available: false
+		};
+
+		let arch = exec('uname -m');
+		if (length(arch.stdout) > 0 && trim(arch.stdout[0]) == 'x86_64')
+			info.arch_supported = true;
+
+		let local_bin = null;
+		if (access('/usr/sbin/tailscale'))
+			local_bin = '/usr/sbin/tailscale';
+		else if (access('/usr/bin/tailscale'))
+			local_bin = '/usr/bin/tailscale';
+
+		if (local_bin != null) {
+			info.installed = true;
+			let vr = exec(shell_quote(local_bin) + ' version 2>/dev/null | head -n1');
+			if (vr.code == 0 && length(vr.stdout) > 0)
+				info.local_version = trim(vr.stdout[0]);
+		}
+
+		// The release tag is "latest" with no version in it; the human name
+		// carries the version (e.g. "Tailscale 1.107.344 (OpenWrt x86_64)").
+		let cmd = "wget -T 10 -q -O - \"https://api.github.com/repos/" + UPDATE_REPO + "/releases/latest\" 2>/dev/null"
+			+ " | grep -oE '\"name\"[[:space:]]*:[[:space:]]*\"Tailscale [0-9]+\\.[0-9]+\\.[0-9]+'"
+			+ " | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' | head -n1";
+		let rr = exec(cmd);
+		if (rr.code == 0 && length(rr.stdout) > 0)
+			info.remote_version = trim(rr.stdout[0]);
+
+		if (info.installed && info.remote_version != '') {
+			if (info.local_version == '' || !version_gte(info.local_version, info.remote_version))
+				info.update_available = true;
+		}
+
+		return info;
+	}
+};
+
+methods.start_update = {
+	call: function() {
+		try {
+			let arch = exec('uname -m');
+			if (length(arch.stdout) == 0 || trim(arch.stdout[0]) != 'x86_64')
+				return { error: 'Automatic update is only supported on x86_64.' };
+
+			if (!access('/usr/libexec/tailscale-update'))
+				return { error: 'Update worker /usr/libexec/tailscale-update is missing. Reinstall the package.' };
+
+			// Same run id scheme as setup_firewall: a poll that arrives while
+			// the worker is still starting must not read a previous result.
+			let now = clock();
+			let run_id = now[0] * 1000 + int(now[1] / 1000000);
+			let tmp = '/var/run/tailscale-update.status.tmp.' + run_id;
+			if (writefile(tmp, 'queued\nstart\n\n' + run_id + '\n') == null)
+				return { error: 'Cannot write the update status file in /var/run.' };
+			if (rename(tmp, '/var/run/tailscale-update.status') == null) {
+				unlink(tmp);
+				return { error: 'Cannot write the update status file in /var/run.' };
+			}
+
+			let spawn = exec('/bin/sh -c ' + shell_quote('/usr/libexec/tailscale-update ' + run_id + ' >/dev/null 2>&1 &'));
+			if (spawn.code != 0)
+				return { error: 'Failed to start the update worker: ' + join('\n', spawn.stdout) };
+
+			return { success: true, job: 'running', run_id: run_id };
+		} catch (e) {
+			return { error: 'Exception in start_update: ' + e };
+		}
+	}
+};
+
+methods.get_update_status = {
+	call: function() {
+		let path = '/var/run/tailscale-update.status';
+		if (!access(path))
+			return { success: true, state: 'idle', step: '', message: '', run_id: 0 };
+		try {
+			let raw = readfile(path);
+			if (raw == null)
+				return { success: true, state: 'idle', step: '', message: '', run_id: 0 };
+			let lines = split(rtrim(raw, '\n'), '\n');
+			return {
+				success: true,
+				state: lines[0] || 'unknown',
+				step: lines[1] || '',
+				message: lines[2] || '',
+				run_id: int(lines[length(lines) - 1]) || 0
+			};
+		} catch (e) {
+			return { success: true, state: 'unknown', step: '', message: 'Unreadable job state: ' + e, run_id: 0 };
+		}
+	}
+};
+
+methods.restart_service = {
+	call: function() {
+		let init = null;
+		if (access('/etc/init.d/tailscale'))
+			init = '/etc/init.d/tailscale';
+		else if (access('/etc/init.d/tailscaled'))
+			init = '/etc/init.d/tailscaled';
+		if (init == null)
+			return { error: 'Tailscale init script not found.' };
+
+		// Restart in the background: the reply must leave first and the
+		// tunnel carrying this very page may go down with the daemon.
+		let spawn = exec('/bin/sh -c ' + shell_quote('(sleep 1; ' + init + ' restart) >/dev/null 2>&1 &'));
+		if (spawn.code != 0)
+			return { error: 'Failed to schedule the service restart: ' + join('\n', spawn.stdout) };
+
+		return { success: true };
 	}
 };
 

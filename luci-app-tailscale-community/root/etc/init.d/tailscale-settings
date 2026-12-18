@@ -13,7 +13,20 @@ ENABLED_FILE="$STATE_DIR/enabled"
 DISABLE_REQUEST_FILE="$STATE_DIR/disable-requested"
 DNS_MODE_FILE="$STATE_DIR/dns_mode"
 
-TAILSCALE_INIT=/etc/init.d/tailscale
+TAILSCALE_INIT="${TAILSCALE_INIT:-/etc/init.d/tailscale}"
+TS_INIT_DEFAULT=/etc/init.d/tailscale
+TS_INIT_FALLBACK=/etc/init.d/tailscaled
+
+# The opkg tailscale package ships /etc/init.d/tailscale, while the standalone
+# layout used by the in-app updater without the package writes
+# /etc/init.d/tailscaled. Prefer the package init and fall back to the
+# standalone one only when the default path was not overridden. An explicit
+# TAILSCALE_INIT is honoured as-is, so a missing path still means "no init".
+resolve_init() {
+	if [ "$TAILSCALE_INIT" = "$TS_INIT_DEFAULT" ] && [ ! -x "$TAILSCALE_INIT" ] && [ -x "$TS_INIT_FALLBACK" ]; then
+		TAILSCALE_INIT="$TS_INIT_FALLBACK"
+	fi
+}
 
 # Compare version strings: return 0 (true) if $1 >= $2
 version_gte() {
@@ -48,6 +61,7 @@ daemon_signature() {
 
 # Returns 0 when the tailscale daemon is managed and currently running.
 tailscale_running() {
+	resolve_init
 	[ -x "$TAILSCALE_INIT" ] || return 1
 	"$TAILSCALE_INIT" running >/dev/null 2>&1
 }
@@ -158,6 +172,7 @@ run_tailscale_set() {
 
 apply_settings() {
 	local ts_bin
+	resolve_init
 	if [ -x /usr/sbin/tailscale ]; then
 		ts_bin=/usr/sbin/tailscale
 	elif [ -x /usr/bin/tailscale ]; then
@@ -316,6 +331,7 @@ apply_settings() {
 # means a rolled back config lands on service_enabled=1 while the daemon is
 # still up, and the next apply simply drops the request.
 sync_service_enabled() {
+	resolve_init
 	local service_enabled=1 prev=''
 	local requested=0
 	config_get service_enabled settings service_enabled '1'
@@ -420,6 +436,7 @@ wait_for_daemon() {
 }
 
 handle_service_state() {
+	resolve_init
 	if [ ! -x "$TAILSCALE_INIT" ]; then
 		logger -t "$NAME" "tailscale init script not found, keeping settings only"
 		apply_settings

@@ -9,7 +9,9 @@
 					"get_subroutes",
 					"get_groups",
 					"get_logs",
-					"get_firewall_status"
+					"get_firewall_status",
+					"get_update_info",
+					"get_update_status"
 				]
 			},
 			"uci": [ "tailscale" ]
@@ -20,7 +22,9 @@
 					"do_login",
 					"do_logout",
 					"setup_firewall",
-					"set_service_enabled"
+					"set_service_enabled",
+					"start_update",
+					"restart_service"
 				]
 			},
 			"uci": [ "tailscale" ]

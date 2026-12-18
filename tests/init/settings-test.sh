@@ -616,6 +616,35 @@ test_missing_tailscale_init_is_tolerated() {
 	assert_call "apply_settings"
 }
 
+test_standalone_init_fallback() {
+	local saved_default="$TS_INIT_DEFAULT" saved_fallback="$TS_INIT_FALLBACK"
+	setup
+	mk "$SANDBOX/standalone.init" tailscale-standalone
+	TAILSCALE_INIT="$SANDBOX/missing-package.init"
+	TS_INIT_DEFAULT="$TAILSCALE_INIT"
+	TS_INIT_FALLBACK="$SANDBOX/standalone.init"
+	resolve_init
+	[ "$TAILSCALE_INIT" = "$SANDBOX/standalone.init" ] \
+		&& pass \
+		|| fail "expected fallback to standalone init, got $TAILSCALE_INIT"
+	"$TAILSCALE_INIT" running >/dev/null 2>&1
+	assert_call "tailscale-standalone running"
+
+	# An explicit TAILSCALE_INIT is honoured as-is even when a standalone init
+	# exists: a missing path must still read as "no init script".
+	setup
+	TAILSCALE_INIT="$SANDBOX/does-not-exist"
+	TS_INIT_DEFAULT=/etc/init.d/tailscale
+	TS_INIT_FALLBACK="$SANDBOX/standalone.init"
+	resolve_init
+	[ "$TAILSCALE_INIT" = "$SANDBOX/does-not-exist" ] \
+		&& pass \
+		|| fail "explicit TAILSCALE_INIT was overridden with $TAILSCALE_INIT"
+
+	TS_INIT_DEFAULT="$saved_default"
+	TS_INIT_FALLBACK="$saved_fallback"
+}
+
 test_dns_forward_only_on_transition() {
 	setup
 	echo 1 > "$DAEMON_RUNNING"
@@ -1098,6 +1127,7 @@ for t in \
 	test_reload_service_nondefault_daemon_option_no_restart \
 	test_reload_service_restarts_on_daemon_option_change \
 	test_missing_tailscale_init_is_tolerated \
+	test_standalone_init_fallback \
 	test_dns_forward_only_on_transition \
 	test_dns_forward_survives_switch_to_disabled \
 	test_set_success_runs_once_without_reset \
@@ -1139,7 +1169,7 @@ do
 				skipped=$((skipped + 1))
 				continue
 				;;
-			test_set_*|test_source_apply_settings_uses_the_helper)
+			test_set_*|test_source_apply_settings_uses_the_helper|test_standalone_init_*)
 				echo "skip: $t (the pre-fix script predates run_tailscale_set)"
 				skipped=$((skipped + 1))
 				continue

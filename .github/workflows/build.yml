@@ -85,6 +85,14 @@ jobs:
             echo "tests/init/firewall-worker-test.sh not present, skipping"
           fi
 
+      - name: Run update worker tests
+        run: |
+          if [ -f tests/init/update-worker-test.sh ]; then
+            sh tests/init/update-worker-test.sh
+          else
+            echo "tests/init/update-worker-test.sh not present, skipping"
+          fi
+
       - name: Run LuCI view callback tests
         run: |
           if [ -f tests/view/tailscale-callbacks.mjs ]; then

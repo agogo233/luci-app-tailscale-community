@@ -16,6 +16,10 @@ const callSetupFirewall = rpc.declare({ object: 'tailscale', method: 'setup_fire
 const callGetLogs = rpc.declare({ object: 'tailscale', method: 'get_logs' });
 const callSetServiceEnabled = rpc.declare({ object: 'tailscale', method: 'set_service_enabled', params: ['enabled'] });
 const callGetFirewallStatus = rpc.declare({ object: 'tailscale', method: 'get_firewall_status' });
+const callGetUpdateInfo = rpc.declare({ object: 'tailscale', method: 'get_update_info' });
+const callStartUpdate = rpc.declare({ object: 'tailscale', method: 'start_update' });
+const callGetUpdateStatus = rpc.declare({ object: 'tailscale', method: 'get_update_status' });
+const callRestartService = rpc.declare({ object: 'tailscale', method: 'restart_service' });
 let map;
 let lastDevicesStatus;
 
@@ -263,6 +267,196 @@ function pollFirewallJob(runId, timeoutSec) {
 	});
 }
 
+function pollUpdateJob(runId, timeoutSec) {
+	const deadline = Date.now() + (timeoutSec || 600) * 1000;
+
+	return new Promise(function(resolve, reject) {
+		let lastStep = '';
+		let finished = false;
+
+		function stop() {
+			if (finished)
+				return false;
+			finished = true;
+			clearTimeout(timer);
+			L.Poll.remove(poll);
+			return true;
+		}
+
+		function giveUp(message) {
+			if (stop())
+				reject(new Error(message));
+		}
+
+		function check() {
+			if (finished)
+				return Promise.resolve();
+
+			if (Date.now() > deadline) {
+				giveUp(_('Timed out waiting for the update'));
+				return Promise.resolve();
+			}
+
+			return callGetUpdateStatus().then(function(res) {
+				if (finished)
+					return;
+
+				// a result from an earlier run is not this run's answer
+				if (runId && res?.run_id && res.run_id !== runId)
+					return;
+
+				const state = res?.state || 'unknown';
+
+				if (state === 'done') {
+					if (stop())
+						notifyTimed(null, [ E('p', _('Tailscale updated. Restart the service to activate the new version.')) ], 7000, 'info');
+					resolve(res);
+					return;
+				}
+
+				if (state === 'failed') {
+					giveUp(res?.message || _('Update failed'));
+					return;
+				}
+
+				if (state === 'busy') {
+					giveUp(res?.message || _('Another update is already running'));
+					return;
+				}
+
+				if (state === 'running' && res?.step && res.step !== lastStep) {
+					lastStep = res.step;
+					const stepText = {
+						download: _('Downloading Tailscale binaries...'),
+						backup: _('Backing up current binaries...'),
+						replace: _('Installing new binaries...'),
+						verify: _('Verifying new binaries...'),
+						'init-script': _('Updating the init script...')
+					}[res.step];
+					if (stepText)
+						notifyTimed(null, [ E('p', stepText) ], 3000, 'info');
+				}
+			});
+		}
+
+		function poll() {
+			if (finished)
+				return Promise.resolve();
+			return check().catch(function() {});
+		}
+
+		const timer = setTimeout(function() {
+			giveUp(_('Timed out waiting for the update'));
+		}, (timeoutSec || 600) * 1000);
+
+		L.Poll.add(poll, 2);
+		poll();
+	});
+}
+
+function runTailscaleUpdate(onDone) {
+	return callStartUpdate().then(function(res) {
+		unwrapRpc(res, _('Updating Tailscale'));
+		notifyTimed(null, [ E('p', _('Updating Tailscale. This can take a few minutes.')) ], 5000, 'info');
+		return pollUpdateJob(res.run_id);
+	}).then(function() {
+		if (typeof onDone === 'function')
+			onDone();
+	}).catch(function(err) {
+		ui.addNotification(null, E('p', {}, _('Update failed: %s').format(err?.message || err?.error || err || _('Unknown error'))), 'error');
+	});
+}
+
+function confirmRestartService() {
+	const content = E([
+		E('p', {}, _('Restart the Tailscale service now?')),
+		E('p', {}, _('If you are connected through Tailscale, this page will disconnect for a moment.')),
+		E('div', { 'style': 'text-align: right; margin-top: 1em;' }, [
+			E('button', {
+				'class': 'cbi-button',
+				'click': ui.hideModal
+			}, _('Cancel')),
+			' ',
+			E('button', {
+				'class': 'cbi-button cbi-button-apply',
+				'click': function() {
+					ui.hideModal();
+					return callRestartService().then(function(res) {
+						unwrapRpc(res, _('Restarting Tailscale'));
+						notifyTimed(null, [ E('p', _('Restart scheduled.')) ], 5000, 'info');
+					}).catch(function(err) {
+						ui.addNotification(null, E('p', {}, _('Restart failed: %s').format(err?.message || err?.error || err || _('Unknown error'))), 'error');
+					});
+				}
+			}, _('Restart'))
+		])
+	]);
+	ui.showModal(_('Restart Tailscale'), content);
+}
+
+function renderUpdateInfo(info, container) {
+	info = info || {};
+
+	const rows = [
+		[ _('Installed Version'), info.local_version || (info.installed ? _('Unknown') : _('Not installed')) ],
+		[ _('Latest Version'), info.remote_version || _('Unavailable') ]
+	];
+
+	const children = [
+		E('table', { 'style': 'width: 100%; border-spacing: 0 5px;' }, [
+			E('tr', {}, rows.map(function(r) { return E('td', { 'style': 'padding-right: 20px;' }, E('strong', {}, r[0])); })),
+			E('tr', {}, rows.map(function(r) { return E('td', { 'style': 'padding-right: 20px;' }, r[1]); }))
+		])
+	];
+
+	if (!info.arch_supported) {
+		children.push(E('p', {}, E('em', {}, _('Automatic updates are only supported on x86_64.'))));
+		return E('div', {}, children);
+	}
+
+	const refresh = function() {
+		if (container)
+			loadUpdateInfo(container);
+	};
+
+	const actions = [];
+	if (!info.installed) {
+		actions.push(E('button', {
+			'class': 'cbi-button cbi-button-apply',
+			'click': function() { return runTailscaleUpdate(refresh); }
+		}, _('Install Tailscale')));
+	} else if (info.update_available) {
+		actions.push(E('button', {
+			'class': 'cbi-button cbi-button-apply',
+			'click': function() { return runTailscaleUpdate(refresh); }
+		}, _('Update Tailscale')));
+	}
+	if (info.installed)
+		actions.push(E('button', {
+			'class': 'cbi-button cbi-button-action',
+			'click': confirmRestartService
+		}, _('Restart Service')));
+
+	children.push(E('div', { 'style': 'margin-top: 0.5em;' }, actions));
+
+	if (info.installed) {
+		children.push(E('p', {}, E('em', {}, _('Note: updating the tailscale package with the system package manager may restore an older version.'))));
+	}
+
+	return E('div', {}, children);
+}
+
+function loadUpdateInfo(container) {
+	if (!container)
+		return Promise.resolve();
+	container.replaceChildren(E('em', {}, _('Checking for updates...')));
+	return callGetUpdateInfo().then(function(info) {
+		container.replaceChildren(renderUpdateInfo(info, container));
+	}).catch(function(err) {
+		container.replaceChildren(E('em', {}, _('Failed to check for updates: %s').format(err?.message || err || _('Unknown error'))));
+	});
+}
+
 function formatBytes(bytes) {
 	const bytes_num = parseInt(bytes, 10);
 	if (isNaN(bytes_num) || bytes_num === 0) return '-';
@@ -380,9 +574,27 @@ function renderStatus(status) {
 
 	// State: Tailscale binary not found.
 	if (status.status == 'not_installed') {
+		const installBtn = E('button', {
+			'class': 'cbi-button cbi-button-apply',
+			'click': function() {
+				return callGetUpdateInfo().then(function(info) {
+					if (!info?.arch_supported) {
+						ui.addNotification(null, E('p', _('Automatic updates are only supported on x86_64.')), 'error');
+						return;
+					}
+					return runTailscaleUpdate();
+				});
+			}
+		}, _('Install Tailscale'));
 		return E('dl', { 'class': 'cbi-value' }, [
 			E('dt', {}, _('Service Status')),
-			E('dd', {}, E('span', { 'style': 'color:red;' }, E('strong', {}, _('TAILSCALE NOT FOUND'))))
+			E('dd', {}, [
+				E('span', { 'style': 'color:red;' }, E('strong', {}, _('TAILSCALE NOT FOUND'))),
+				E('br'),
+				E('span', {}, _('Install Tailscale from the latest release (x86_64 only).')),
+				E('br'),
+				installBtn
+			])
 		]);
 	}
 
@@ -937,6 +1149,21 @@ return view.extend({
 					display.replaceChildren(E('em', {}, _('Failed to load logs: %s').format(err.message || _('Unknown error'))));
 				}
 			});
+		};
+
+		s.tab('update', _('Update'));
+		const updateSection = s.taboption('update', form.DummyValue, '_update');
+		updateSection.render = function () {
+			const container = E('div', { 'id': 'tailscale_update_display', 'class': 'cbi-value' },
+				_('Checking for updates...'));
+			loadUpdateInfo(container);
+			return container;
+		};
+
+		const checkUpdateBtn = s.taboption('update', form.Button, '_check_update', _('Check for Updates'));
+		checkUpdateBtn.inputstyle = 'action';
+		checkUpdateBtn.onclick = function() {
+			return loadUpdateInfo(document.getElementById('tailscale_update_display'));
 		};
 
 		// Create the "Daemon Settings" tab and apply daemonConf
