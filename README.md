@@ -71,8 +71,9 @@ Note: This application uses `ucode` as the backend server. Older versions of Ope
 
 - **Self-Update** (x86_64 only):
   - When Tailscale is not installed, the status page offers a one-click **Install Tailscale** button.
-  - The **Update** tab checks the latest release of the `agogo233/tailscale` fork and installs it with one click.
+  - The **Update** tab checks the latest release of the `agogo233/tailscale` fork and installs it with one click, showing the live download progress, with a percentage whenever the release sizes are known.
   - A background worker handles the update: download, ELF validation, backup, atomic replacement and a version self-check that rolls back automatically on failure.
+  - Downloads try, in order: an optional mirror prefix stored in UCI (`tailscale.settings.download_mirror`, editable as **Download Mirror Prefix** on the **Update** tab), two public GitHub accelerators (`ghfast.top`, `gh-proxy.com`) and finally a direct GitHub connection. The public accelerators are best-effort community mirrors; a candidate only counts when the download passes the ELF check.
   - A **Restart Service** button activates the new binaries; note that updating the `tailscale` package with the system package manager may restore an older version.
 
 ## Screenshots

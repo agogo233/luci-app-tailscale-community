@@ -546,6 +546,19 @@ async function run() {
 	check('the poller tolerates missing DOM nodes', pollErr === null,
 		String(pollErr && pollErr.message));
 
+	console.log('test: the download mirror option validates its prefix');
+	const h18 = makeHarness({});
+	await h18.start();
+	const mirrorOpt = h18.option('download_mirror');
+	check('the download mirror option exists', !!mirrorOpt);
+	check('the download mirror option lives on the update tab', h18.optionTab('download_mirror') === 'update');
+	check('an empty prefix is accepted', mirrorOpt.validate(null, '') === true);
+	check('a plain https prefix is accepted', mirrorOpt.validate(null, 'https://ghfast.top/') === true);
+	check('an http prefix with a port and path is accepted', mirrorOpt.validate(null, 'http://my.mirror:8080/prefix/') === true);
+	check('a non http scheme is rejected', typeof mirrorOpt.validate(null, 'ftp://my.mirror') === 'string');
+	check('shell syntax in the prefix is rejected', typeof mirrorOpt.validate(null, 'https://x;rm -rf /') === 'string');
+	check('a bare word is rejected', typeof mirrorOpt.validate(null, 'my.mirror') === 'string');
+
 	console.log('');
 	console.log('passed: ' + passes + '  failed: ' + failures);
 	process.exit(failures === 0 ? 0 : 1);

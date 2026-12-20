@@ -1,11 +1,14 @@
 #!/bin/sh
 # Background worker for the "Update Tailscale" action.
 #
-# Downloads the tailscale and tailscaled binaries from the fixed GitHub
-# Release "latest" URL published by scripts/install-openwrt.sh in the
-# agogo233/tailscale repository, then replaces the installed binaries
-# atomically. The service is deliberately not restarted here: restarting can
-# drop the connection carrying the LuCI page, so the UI asks the user first.
+# Downloads the tailscale and tailscaled binaries from the GitHub Release
+# "latest" of the agogo233/tailscale repository: an optional user-configured
+# mirror prefix and two public accelerators are tried first, with the direct
+# URL as the last resort. The downloaded byte count is reported into the
+# status file while the download runs, then the installed binaries are
+# replaced atomically.
+# The service is deliberately not restarted here: restarting can drop the
+# connection carrying the LuCI page, so the UI asks the user first.
 #
 # Two install layouts exist and the worker picks the right one:
 #   * The opkg tailscale package owns /etc/init.d/tailscale. When that init
@@ -17,8 +20,8 @@
 #     /etc/init.d/tailscaled init script.
 #
 # The status file is line based like the firewall worker's: state, step,
-# message, run id. The run id lets the UI discard an answer from an earlier
-# click.
+# message, progress and run id. The run id lets the UI discard an answer from
+# an earlier click.
 #
 # Usage: tailscale-update <run-id>
 
@@ -39,6 +42,10 @@ CLI_DIR=/usr/bin
 CLI_TARGET="$CLI_STANDALONE"
 DAEMON="$DAEMON_DIR/tailscaled"
 REPLACED=0
+# Release asset sizes from the GitHub API, used as the progress denominator.
+# Zero means the sizes are unknown and the progress falls back to bytes-only.
+SIZES_tailscale=0
+SIZES_tailscaled=0
 
 RUN_ID="$1"
 STEP=init
@@ -55,6 +62,10 @@ write_state() {
 			printf '%s' "$3" | tr -d '\r' | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/ /g'
 		fi
 		printf '\n'
+		# Line 4 is the download progress as "have/total" bytes; line 5 is the
+		# run id, which the reader takes from the last line. Both the old four
+		# line format and this one read back correctly.
+		printf '%s\n' "${4:-}"
 		printf '%s\n' "$RUN_ID"
 	} > "$STATE_FILE.tmp" && mv "$STATE_FILE.tmp" "$STATE_FILE"
 }
@@ -175,28 +186,126 @@ preflight() {
 	fi
 }
 
-# Reject an HTML error page or a truncated download before touching the
-# installed binary. hexdump is part of busybox on default firmware (od is not).
+# Reject an HTML error page or a truncated download before it is installed.
+# hexdump is part of busybox on default firmware (od is not). Returns nonzero
+# instead of failing so a mirror that answers with an error page only falls
+# through to the next download candidate.
 check_elf() {
 	local magic
 	magic=$(hexdump -n 4 -e '4/1 "%02x"' "$1" 2>/dev/null | tr -d '\n')
-	if [ "$magic" != "7f454c46" ]; then
-		fail "$1 is not a valid ELF binary (download may be corrupted)"
-	fi
+	[ "$magic" = "7f454c46" ]
 }
 
+# A mirror prefix stored by the user in uci is tried before the built-in
+# list. Only plain URL characters are accepted and a single trailing slash is
+# appended, so the prefix can neither smuggle shell syntax into the wget call
+# nor break the URL it is glued to. Anything malformed or missing is ignored
+# and the download proceeds with the built-in candidates.
+configured_mirror() {
+	local m
+	m=$(uci -q get tailscale.settings.download_mirror 2>/dev/null)
+	case "$m" in
+		http://*|https://*) ;;
+		*) return 1 ;;
+	esac
+	case "$m" in
+		*[!A-Za-z0-9./:_-]*) return 1 ;;
+	esac
+	while [ "${m%/}" != "$m" ]; do m="${m%/}"; done
+	printf '%s/\n' "$m"
+}
+
+# Candidates are tried in order. A user mirror comes first, then two public
+# GitHub accelerators, then the direct URL as the last resort. Public mirrors
+# come and go; they only add attempts because a candidate only counts when
+# the download completed and passed the ELF check.
+candidate_urls() {
+	local name="$1" base m
+	base="${BASE_URL}/${name}"
+	if m=$(configured_mirror); then
+		printf '%s%s\n' "$m" "$base"
+	fi
+	printf '%s%s\n' 'https://ghfast.top/' "$base"
+	printf '%s%s\n' 'https://gh-proxy.com/' "$base"
+	printf '%s\n' "$base"
+}
+
+# The size field of one release asset in the GitHub API JSON. The API prints
+# one field per line, so the awk pass keeps the first size that follows the
+# exact asset name and stops at the next name; the release's own top-level
+# name differs from the asset names, so it never matches.
+asset_size() {
+	local json="$1" name="$2"
+	printf '%s\n' "$json" | awk -v pat="\"name\": \"${name}\"," '
+		index($0, pat) { blk = 1; next }
+		blk && /"name":/ { blk = 0 }
+		blk && match($0, /"size":[ ]*[0-9]+/) {
+			s = substr($0, RSTART, RLENGTH)
+			sub(/^"size":[ ]*/, "", s)
+			print s
+			exit
+		}
+	'
+}
+
+# Fill the two asset sizes used as the progress denominator. The same API is
+# already used for the version check, so a firmware that can reach it at all
+# can reach it here too. Rate limited or unreachable, the sizes stay 0 and
+# the progress falls back to bytes-only without blocking the update.
+fetch_sizes() {
+	local json
+	json=$(wget -T 10 -q -O - "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null) || return 1
+	[ -n "$json" ] || return 1
+	SIZES_tailscale=$(asset_size "$json" tailscale)
+	SIZES_tailscaled=$(asset_size "$json" tailscaled)
+	case "$SIZES_tailscale"  in ''|*[!0-9]*) SIZES_tailscale=0   ;; esac
+	case "$SIZES_tailscaled" in ''|*[!0-9]*) SIZES_tailscaled=0 ;; esac
+}
+
+# One download candidate. The temp file is removed first so the byte counter
+# never sees stale bytes from an earlier attempt. wget runs in the background
+# while the loop reports the downloaded size once per second; if the worker
+# dies here the orphaned wget keeps writing to an already-unlinked inode
+# (cleanup_tmp removes the path), which no later worker reuses, so the temp
+# file can never be corrupted by two writers.
+download_from() {
+	local url="$1" tmp="$2" offset="$3" total="$4" have wpid
+	rm -f "$tmp"
+	wget -T 120 -q -O "$tmp" "$url" &
+	wpid=$!
+	while kill -0 "$wpid" 2>/dev/null; do
+		# the stderr redirect must come first: before wget creates $tmp the
+		# shell's failed open would otherwise print to the worker's stderr
+		have=$(2>/dev/null wc -c < "$tmp")
+		case "$have" in ''|*[!0-9]*) have=0 ;; esac
+		write_state running download "Downloading ${url##*/}" "$((offset + have))/$total"
+		sleep 1
+	done
+	wait "$wpid" || { rm -f "$tmp"; return 1; }
+	# the loop can stop one beat before the last bytes land, so the final
+	# size is written once more after the wait
+	have=$(2>/dev/null wc -c < "$tmp")
+	case "$have" in ''|*[!0-9]*) have=0 ;; esac
+	write_state running download "Downloading ${url##*/}" "$((offset + have))/$total"
+	[ -s "$tmp" ] || { rm -f "$tmp"; return 1; }
+	check_elf "$tmp" || { rm -f "$tmp"; return 1; }
+	chmod 0755 "$tmp" || { rm -f "$tmp"; return 1; }
+}
+
+# Download one binary trying every candidate until one of them passes.
 download_bin() {
-	local name="$1" dir="$2" tmp url
+	local name="$1" dir="$2" tmp url offset total
 	tmp="${dir}/.${name}.new"
-	url="${BASE_URL}/${name}"
-	if ! wget -T 120 -O "$tmp" "$url" >/dev/null 2>&1; then
-		fail "Download failed: ${url}"
-	fi
+	total=$((SIZES_tailscale + SIZES_tailscaled))
+	if [ "$name" = "tailscale" ]; then offset=0; else offset=$SIZES_tailscale; fi
+	for url in $(candidate_urls "$name"); do
+		if download_from "$url" "$tmp" "$offset" "$total"; then
+			return 0
+		fi
+	done
 	if [ ! -s "$tmp" ]; then
-		fail "Downloaded file is empty: ${url}"
+		fail "Download failed: ${BASE_URL}/${name}"
 	fi
-	check_elf "$tmp"
-	chmod 0755 "$tmp"
 }
 
 backup_current() {
@@ -285,6 +394,8 @@ main() {
 	select_layout
 
 	STEP=download
+	write_state running download "Fetching release sizes" "0/0"
+	fetch_sizes || true
 	write_state running download "Downloading Tailscale binaries"
 	download_bin tailscale "$CLI_DIR"
 	download_bin tailscaled "$DAEMON_DIR"

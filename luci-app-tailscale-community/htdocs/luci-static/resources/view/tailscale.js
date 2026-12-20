@@ -267,7 +267,15 @@ function pollFirewallJob(runId, timeoutSec) {
 	});
 }
 
-function pollUpdateJob(runId, timeoutSec) {
+const updateStepText = {
+	download: _('Downloading Tailscale binaries...'),
+	backup: _('Backing up current binaries...'),
+	replace: _('Installing new binaries...'),
+	verify: _('Verifying new binaries...'),
+	'init-script': _('Updating the init script...')
+};
+
+function pollUpdateJob(runId, timeoutSec, onProgress) {
 	const deadline = Date.now() + (timeoutSec || 600) * 1000;
 
 	return new Promise(function(resolve, reject) {
@@ -324,17 +332,24 @@ function pollUpdateJob(runId, timeoutSec) {
 					return;
 				}
 
-				if (state === 'running' && res?.step && res.step !== lastStep) {
-					lastStep = res.step;
-					const stepText = {
-						download: _('Downloading Tailscale binaries...'),
-						backup: _('Backing up current binaries...'),
-						replace: _('Installing new binaries...'),
-						verify: _('Verifying new binaries...'),
-						'init-script': _('Updating the init script...')
-					}[res.step];
-					if (stepText)
-						notifyTimed(null, [ E('p', stepText) ], 3000, 'info');
+				if (state === 'running') {
+					// The progress arrives as "have/total" bytes on every poll;
+					// the denominator is 0 when the release sizes were not
+					// available and only the byte count can be shown.
+					let have = 0, total = 0;
+					const parts = String(res?.progress || '').split('/');
+					if (parts.length === 2) {
+						have = parseInt(parts[0], 10) || 0;
+						total = parseInt(parts[1], 10) || 0;
+					}
+					if (typeof onProgress === 'function')
+						onProgress(res?.step || '', have, total);
+
+					if (res?.step && res.step !== lastStep) {
+						lastStep = res.step;
+						if (updateStepText[res.step])
+							notifyTimed(null, [ E('p', updateStepText[res.step]) ], 3000, 'info');
+					}
 				}
 			});
 		}
@@ -354,17 +369,55 @@ function pollUpdateJob(runId, timeoutSec) {
 	});
 }
 
-function runTailscaleUpdate(onDone) {
+// Worst case the mirror chain retries every candidate: 4 candidates x 2
+// binaries x the 120 second wget timeout is about 16 minutes, so the poll
+// deadline sits above that.
+function runTailscaleUpdate(onDone, container) {
 	return callStartUpdate().then(function(res) {
 		unwrapRpc(res, _('Updating Tailscale'));
 		notifyTimed(null, [ E('p', _('Updating Tailscale. This can take a few minutes.')) ], 5000, 'info');
-		return pollUpdateJob(res.run_id);
+		return pollUpdateJob(res.run_id, 1200, function(step, have, total) {
+			renderUpdateProgress(container, step, have, total);
+		});
 	}).then(function() {
 		if (typeof onDone === 'function')
 			onDone();
 	}).catch(function(err) {
 		ui.addNotification(null, E('p', {}, _('Update failed: %s').format(err?.message || err?.error || err || _('Unknown error'))), 'error');
+		if (typeof onDone === 'function')
+			onDone();
 	});
+}
+
+// Replaces the update card with the live download progress. The bar is only
+// drawn when the total size is known; otherwise the byte count alone is
+// shown, because a fake percentage would be worse than none. Steps after the
+// download have no meaningful byte count, so only their text is shown there.
+function renderUpdateProgress(container, step, have, total) {
+	if (!container)
+		return;
+
+	const children = [ E('p', {}, updateStepText[step] || _('Updating Tailscale. This can take a few minutes.')) ];
+
+	if (step === 'download') {
+		const pct = (total > 0) ? Math.min(100, Math.floor((have * 100) / total)) : null;
+		if (pct != null) {
+			children.push(E('div', {
+				'style': 'width: 100%; max-width: 420px; height: 14px; background: rgba(128,128,128,0.2); border-radius: 4px; overflow: hidden;'
+			}, E('div', {
+				'style': 'height: 100%; width: ' + pct + '%; background: #5cb85c; transition: width 0.5s;'
+			})));
+			// nothing is written on the first beat and formatBytes(0) shows a
+			// placeholder dash, so the counter joins the row once bytes land
+			if (have > 0)
+				children.push(E('p', {}, '%s / %s (%d%%)'.format(formatBytes(have), formatBytes(total), pct)));
+		}
+		else if (have > 0) {
+			children.push(E('p', {}, _('Downloaded: %s').format(formatBytes(have))));
+		}
+	}
+
+	container.replaceChildren(...children);
 }
 
 function confirmRestartService() {
@@ -423,12 +476,12 @@ function renderUpdateInfo(info, container) {
 	if (!info.installed) {
 		actions.push(E('button', {
 			'class': 'cbi-button cbi-button-apply',
-			'click': function() { return runTailscaleUpdate(refresh); }
+			'click': function() { return runTailscaleUpdate(refresh, container); }
 		}, _('Install Tailscale')));
 	} else if (info.update_available) {
 		actions.push(E('button', {
 			'class': 'cbi-button cbi-button-apply',
-			'click': function() { return runTailscaleUpdate(refresh); }
+			'click': function() { return runTailscaleUpdate(refresh, container); }
 		}, _('Update Tailscale')));
 	}
 	if (info.installed)
@@ -1111,6 +1164,19 @@ return view.extend({
 		};
 
 		s.tab('update', _('Update'));
+
+		const mirrorOpt = s.taboption('update', form.Value, 'download_mirror', _('Download Mirror Prefix'),
+			_('Optional accelerator prefix for the update download, e.g. https://ghfast.top/. Leave empty to download directly from GitHub.'));
+		mirrorOpt.rmempty = true;
+		mirrorOpt.placeholder = 'https://ghfast.top/';
+		mirrorOpt.validate = function(section_id, value) {
+			if (!value)
+				return true;
+			if (!/^https?:\/\/[A-Za-z0-9./:_-]*$/.test(value))
+				return _('Must be an http(s):// prefix made of plain URL characters');
+			return true;
+		};
+
 		const updateSection = s.taboption('update', form.DummyValue, '_update');
 		updateSection.render = function () {
 			const container = E('div', { 'id': 'tailscale_update_display', 'class': 'cbi-value' },

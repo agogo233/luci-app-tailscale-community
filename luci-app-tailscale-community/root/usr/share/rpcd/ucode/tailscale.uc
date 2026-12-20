@@ -597,10 +597,12 @@ methods.start_update = {
 
 			// Same run id scheme as setup_firewall: a poll that arrives while
 			// the worker is still starting must not read a previous result.
+			// The status file has five lines: state, step, message, progress
+			// (empty until the download phase fills it) and the run id.
 			let now = clock();
 			let run_id = now[0] * 1000 + int(now[1] / 1000000);
 			let tmp = '/var/run/tailscale-update.status.tmp.' + run_id;
-			if (writefile(tmp, 'queued\nstart\n\n' + run_id + '\n') == null)
+			if (writefile(tmp, 'queued\nstart\n\n\n' + run_id + '\n') == null)
 				return { error: 'Cannot write the update status file in /var/run.' };
 			if (rename(tmp, '/var/run/tailscale-update.status') == null) {
 				unlink(tmp);
@@ -622,21 +624,29 @@ methods.get_update_status = {
 	call: function() {
 		let path = '/var/run/tailscale-update.status';
 		if (!access(path))
-			return { success: true, state: 'idle', step: '', message: '', run_id: 0 };
+			return { success: true, state: 'idle', step: '', message: '', progress: '', run_id: 0 };
 		try {
 			let raw = readfile(path);
 			if (raw == null)
-				return { success: true, state: 'idle', step: '', message: '', run_id: 0 };
+				return { success: true, state: 'idle', step: '', message: '', progress: '', run_id: 0 };
 			let lines = split(rtrim(raw, '\n'), '\n');
+			// Line 4 is the download progress as "have/total" bytes. Only a
+			// well-formed value is passed on: in a four line file written by
+			// an older worker line 4 is the run id, which must not surface as
+			// a progress.
+			let progress = trim(lines[3] || '');
+			if (match(progress, /^[0-9]+\/[0-9]+$/) == null)
+				progress = '';
 			return {
 				success: true,
 				state: lines[0] || 'unknown',
 				step: lines[1] || '',
 				message: lines[2] || '',
+				progress: progress,
 				run_id: int(lines[length(lines) - 1]) || 0
 			};
 		} catch (e) {
-			return { success: true, state: 'unknown', step: '', message: 'Unreadable job state: ' + e, run_id: 0 };
+			return { success: true, state: 'unknown', step: '', message: 'Unreadable job state: ' + e, progress: '', run_id: 0 };
 		}
 	}
 };
