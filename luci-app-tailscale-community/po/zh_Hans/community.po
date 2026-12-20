@@ -9,37 +9,37 @@ msgstr "%s失败"
 msgid "(Experimental) Reduce Memory Usage"
 msgstr "(实验性) 减少内存使用"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:980
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:986
 msgid "1. Enable \"Advertise Exit Node\"."
 msgstr "1. 勾选 \"通告出口节点\"。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:962
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:968
 msgid "1. Select \"Accept Routes\" (to access remote devices)."
 msgstr "1. 勾选 \"接受路由\" (以访问远程设备)。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:981
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:987
 msgid ""
 "2. Click \"Auto Configure Firewall\" (it forwards Tailscale traffic "
 "to WAN)."
 msgstr "2. 点击 \"自动配置防火墙\" (它会将 Tailscale 流量转发到 WAN)。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:963
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:969
 msgid ""
 "2. In \"Advertise Routes\", select your local subnet (to allow remote "
 "devices to access this LAN)."
 msgstr "2. 在 \"通告路由\" 中选择本地子网 (让远程设备能访问本局域网)。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:964
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:970
 msgid "3. Click \"Auto Configure Firewall\" (to allow traffic forwarding)."
 msgstr "3. 点击 \"自动配置防火墙\" (打通防火墙转发)。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:982
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:988
 msgid ""
 "3. In the Tailscale admin console, edit this device under the route "
 "settings and approve it as an Exit Node."
 msgstr "3. 在 Tailscale 管理控制台的路由设置中编辑此设备，并批准其为出口节点。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:987
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:993
 msgid "4. On the client, set this device as its exit node."
 msgstr "4. 在客户端上，将此设备设为出口节点。"
 
@@ -47,11 +47,11 @@ msgstr "4. 在客户端上，将此设备设为出口节点。"
 msgid "Accept Routes"
 msgstr "接受路由"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1018
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1024
 msgid "Account Settings"
 msgstr "账户设置"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:993
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:999
 msgid "Advanced Settings"
 msgstr "高级设置"
 
@@ -59,11 +59,11 @@ msgstr "高级设置"
 msgid "Advertise Exit Node"
 msgstr "通告出口节点"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:895
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:901
 msgid "Advertise Routes"
 msgstr "通告路由"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:895
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:901
 msgid ""
 "Advertise subnet routes behind this device. Select from the detected "
 "subnets below or enter custom routes (comma-separated)."
@@ -93,16 +93,16 @@ msgstr "另一个防火墙重新加载任务正在进行中"
 msgid "Another update is already running"
 msgstr "另一个更新已在运行中"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1099
 msgid "Are you sure you want to log out?"
 msgstr "您确定要登出吗？"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:903
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:909
 msgid "Auto Configure Firewall"
 msgstr "自动配置防火墙"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:460
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:588
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:466
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:594
 msgid "Automatic updates are only supported on x86_64."
 msgstr "自动更新仅支持 x86_64 架构。"
 
@@ -110,52 +110,52 @@ msgstr "自动更新仅支持 x86_64 架构。"
 msgid "Backing up current binaries..."
 msgstr "正在备份当前二进制文件..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:425
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1100
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:431
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1106
 msgid "Cancel"
 msgstr "取消"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1182
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1188
 msgid "Check for Updates"
 msgstr "检查更新"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:499
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1177
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:505
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1183
 msgid "Checking for updates..."
 msgstr "正在检查更新..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1136
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1142
 msgid "Click Refresh to load logs."
 msgstr "点击“刷新”加载日志。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1044
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1050
 msgid "Click to Log out account on this device."
 msgstr "点击以登出此设备上的账户。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1022
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1028
 msgid "Click to get a login URL for this device."
 msgstr "点击获取此设备的登录 URL。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:555
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:667
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:858
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1146
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:561
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:673
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:864
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1152
 msgid "Collecting data ..."
 msgstr "正在收集数据..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:939
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:945
 msgid "Configuration committed, reloading firewall. This can take a moment."
 msgstr "配置已提交，正在重新加载防火墙。这可能需要一点时间。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:932
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:938
 msgid "Configuring firewall"
 msgstr "正在配置防火墙"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1126
 msgid "Confirm Logout"
 msgstr "确认登出"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:736
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:742
 msgid "Connection Info"
 msgstr "连接信息"
 
@@ -163,17 +163,17 @@ msgstr "连接信息"
 msgid "Controls how Tailscale DNS is handled."
 msgstr "控制 Tailscale DNS 的处理方式。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1056
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1062
 msgid ""
 "Could not open a new tab. Please check if your browser or an "
 "extension blocked the pop-up."
 msgstr "无法打开新标签页。请检查您的浏览器或扩展程序是否阻止了弹出窗口。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1027
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1033
 msgid "Custom Login Server"
 msgstr "自定义登录服务器"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1035
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1041
 msgid "Custom Login Server Auth Key"
 msgstr "自定义登录服务器认证密钥"
 
@@ -185,7 +185,7 @@ msgstr "DNS 模式"
 msgid "Daemon MTU"
 msgstr "守护进程 MTU"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1189
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1195
 msgid "Daemon Settings"
 msgstr "守护进程设置"
 
@@ -193,11 +193,11 @@ msgstr "守护进程设置"
 msgid "Declare this device as an Exit Node."
 msgstr "将此设备声明为出口节点。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1007
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1013
 msgid "Default"
 msgstr "默认"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1123
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1129
 msgid "Devices List"
 msgstr "设备列表"
 
@@ -220,7 +220,7 @@ msgid "Disable Tailscale netfilter auto-configuration (--netfilter-mode=off)."
 msgstr "禁用 Tailscale netfilter 自动配置 (--netfilter-mode=off)。"
 
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:91
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:633
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:639
 msgid "Disabled"
 msgstr "已禁用"
 
@@ -228,15 +228,15 @@ msgstr "已禁用"
 msgid "Disabled: system DNS only."
 msgstr "已禁用：仅使用系统 DNS。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1045
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1051
 msgid "Disconnect from Tailscale and expire current node key."
 msgstr "从 Tailscale 断开连接并使当前节点密钥过期。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1168
 msgid "Download Mirror Prefix"
 msgstr "下载加速前缀"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:410
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:416
 msgid "Downloaded: %s"
 msgstr "已下载：%s"
 
@@ -276,7 +276,7 @@ msgid ""
 "an UDP port open on the router."
 msgstr "将此设备设为节点中继服务器。需要此路由器具备公网 IP，并在路由器上开放一个 UDP 端口。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:633
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:639
 msgid "Enabled"
 msgstr "已启用"
 
@@ -286,18 +286,18 @@ msgid ""
 "some performance (set GOGC=10)."
 msgstr "启用此选项可以减少内存使用，但可能会牺牲一些性能 (设置 GOGC=10)。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1081
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1087
 msgid "Error"
 msgstr "错误"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:904
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:910
 msgid ""
 "Essential configuration for Subnet Routing (Site-to-Site) and Exit "
 "Node features."
 msgstr "子网路由（局域网间互通）和出口节点的基本配置。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:708
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:871
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:714
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:877
 msgid "Exit Node"
 msgstr "出口节点"
 
@@ -307,32 +307,32 @@ msgid ""
 "Tailscale."
 msgstr "在端口 5252 上暴露一个 Web 界面，用于通过 Tailscale 管理此节点。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:503
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:509
 msgid "Failed to check for updates: %s"
 msgstr "检查更新失败：%s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:952
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:958
 msgid "Failed to configure firewall: %s"
 msgstr "配置防火墙失败: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1082
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1088
 msgid "Failed to get login URL. You may close this tab."
 msgstr "获取登录 URL 失败。您可以关闭此标签页。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1083
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1087
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1089
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
 msgid "Failed to get login URL: %s"
 msgstr "获取登录 URL 失败: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
 msgid "Failed to load logs: %s"
 msgstr "加载日志失败: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:771
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:777
 msgid "Filter peers by name, IP, or OS..."
 msgstr "按名称、IP 或操作系统过滤..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:788
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:794
 msgid "Filter:"
 msgstr "过滤:"
 
@@ -340,7 +340,7 @@ msgstr "过滤:"
 msgid "Firewall Mode"
 msgstr "防火墙模式"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:935
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:941
 msgid "Firewall configuration already applied."
 msgstr "防火墙配置已应用。"
 
@@ -352,50 +352,50 @@ msgstr "已应用防火墙配置"
 msgid "Firewall reload failed"
 msgstr "重新加载防火墙失败"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:867
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:873
 msgid "General Settings"
 msgstr "常规设置"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:733
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:739
 msgid "Hostname"
 msgstr "主机名"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:975
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:981
 msgid "How to enable Exit Node?"
 msgstr "如何启用出口节点？"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:957
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:963
 msgid "How to enable Site-to-Site?"
 msgstr "如何实现站点到站点（即多局域网互通）？"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1023
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1029
 msgid ""
 "If the timeout is displayed, you can refresh the page and click Login "
 "again."
 msgstr "如果显示超时，您可以刷新页面并再次点击登录。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:420
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:426
 msgid ""
 "If you are connected through Tailscale, this page will disconnect for "
 "a moment."
 msgstr "如果您正通过 Tailscale 连接，此页面将短暂断开。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1037
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1043
 msgid ""
 "If you are using custom login server but not providing an Auth Key, "
 "will redirect to the login page without pre-filling the key."
 msgstr "如果您使用自定义登录服务器但未提供认证密钥，将重定向到登录页面而不会预先填充密钥。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:474
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:594
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:480
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:600
 msgid "Install Tailscale"
 msgstr "安装 Tailscale"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:600
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:606
 msgid "Install Tailscale from the latest release (x86_64 only)."
 msgstr "从最新发布版安装 Tailscale（仅限 x86_64）。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:448
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:454
 msgid "Installed Version"
 msgstr "已安装版本"
 
@@ -403,63 +403,63 @@ msgstr "已安装版本"
 msgid "Installing new binaries..."
 msgstr "正在安装新的二进制文件..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:520
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:526
 msgid "Invalid Date"
 msgstr "无效日期"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1083
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1089
 msgid "Invalid response from server."
 msgstr "服务器响应无效。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:905
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:911
 msgid ""
 "It binds the tailscale0 device to a firewall zone and sets up "
 "forwarding between LAN and Tailscale, plus Tailscale to WAN."
 msgstr "将 tailscale0 设备绑定到防火墙区域，并设置 LAN 与 Tailscale 之间以及 Tailscale 到 WAN 的转发。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:523
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:529
 msgid "Just now"
 msgstr "刚才"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:612
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:618
 msgid "LOGGED OUT"
 msgstr "已登出"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:739
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:745
 msgid "Last Seen"
 msgstr "上次在线"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:449
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:455
 msgid "Latest Version"
 msgstr "最新版本"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1029
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1035
 msgid "Leave blank for default Tailscale control plane."
 msgstr "留空以使用默认的 Tailscale 控制平面。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1149
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
 msgid "Loading logs"
 msgstr "正在加载日志"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1106
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1112
 msgid "Logging out..."
 msgstr "正在登出..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1021
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1027
 msgid "Login"
 msgstr "登录"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1043
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1109
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1117
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1049
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1115
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1123
 msgid "Logout"
 msgstr "登出"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1114
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
 msgid "Logout failed: %s"
 msgstr "登出失败: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1130
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1136
 msgid "Logs"
 msgstr "日志"
 
@@ -467,63 +467,63 @@ msgstr "日志"
 msgid "MagicDNS: Tailscale overrides resolv.conf."
 msgstr "MagicDNS：Tailscale 会覆写 resolv.conf。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:907
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:913
 msgid ""
 "Masquerading and MSS Clamping (MTU fix) are enabled to keep "
 "connections stable."
 msgstr "会启用伪装和 MSS Clamping (MTU 修复)，以保持连接稳定。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1170
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1176
 msgid "Must be an http(s):// prefix made of plain URL characters"
 msgstr "必须是仅含普通 URL 字符的 http(s):// 前缀"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:517
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:523
 msgid "N/A"
 msgstr "不可用"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:623
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:629
 msgid "NOT RUNNING"
 msgstr "未运行"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:723
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:729
 msgid "No matching peer devices found."
 msgstr "未找到匹配的节点设备。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:684
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:690
 msgid "No peer devices found."
 msgstr "未找到节点设备。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:650
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:656
 msgid "No tailscale-related logs found."
 msgstr "没有找到Tailscale相关日志"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:872
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:878
 msgid "None"
 msgstr "无"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:448
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:454
 msgid "Not installed"
 msgstr "未安装"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:490
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:496
 msgid ""
 "Note: updating the tailscale package with the system package manager "
 "may restore an older version."
 msgstr "注意：使用系统软件包管理器更新 tailscale 软件包可能会恢复旧版本。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:518
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:524
 msgid "Now"
 msgstr "现在"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:735
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:741
 msgid "OS"
 msgstr "操作系统"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:708
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:714
 msgid "Offline"
 msgstr "离线"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:708
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:714
 msgid "Online"
 msgstr "在线"
 
@@ -539,57 +539,57 @@ msgstr "OpenWrt 转发：通过dnsmasq转发MagicDNS（仅支持 ts.net域名）
 msgid "Operation"
 msgstr "操作"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1163
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
 msgid ""
 "Optional accelerator prefix for the update download, e.g. "
 "https://ghfast.top/. Leave empty to download directly from GitHub."
 msgstr "可选的更新下载加速前缀，例如 https://ghfast.top/。留空则直连 GitHub 下载。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1028
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1034
 msgid ""
 "Optional: Specify a custom control server URL (e.g., a Headscale "
 "instance, %s)."
 msgstr "可选：指定一个自定义控制服务器 URL (例如，一个 Headscale 实例, %s)。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1036
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1042
 msgid ""
 "Optional: Specify an authentication key for the custom control "
 "server. Leave blank if not required."
 msgstr "可选：为自定义控制服务器指定一个认证密钥。如果不需要，请留空。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1006
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1012
 msgid ""
 "Optional: run tailscaled under this primary system group. The group "
 "must already exist in /etc/group. Leave blank to use the default."
 msgstr "可选：以此主用户组运行 tailscaled。该用户组必须已存在于 /etc/group 中。留空则使用默认值。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:996
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1002
 msgid "Peer Relay Port"
 msgstr "节点中继端口"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:614
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:620
 msgid "Please use the login button in the settings below to authenticate."
 msgstr "请使用下方设置中的登录按钮进行认证。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1066
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1072
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1106
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1078
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1112
 msgid "Please wait."
 msgstr "请稍候。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1005
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1011
 msgid "Primary Group"
 msgstr "主用户组"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:631
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:637
 msgid "RUNNING"
 msgstr "正在运行"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:737
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:743
 msgid "RX"
 msgstr "接收"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1141
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1147
 msgid "Refresh"
 msgstr "刷新"
 
@@ -597,44 +597,44 @@ msgstr "刷新"
 msgid "Reloading firewall..."
 msgstr "正在重新加载防火墙..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1066
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1072
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1078
 msgid "Requesting Login URL..."
 msgstr "正在请求登录 URL..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1063
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1069
 msgid "Requesting Tailscale login URL... Please wait."
 msgstr "正在请求 Tailscale 登录 URL... 请稍候。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:438
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:444
 msgid "Restart"
 msgstr "重启"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:485
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:491
 msgid "Restart Service"
 msgstr "重启服务"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:441
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:447
 msgid "Restart Tailscale"
 msgstr "重启 Tailscale"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:435
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:441
 msgid "Restart failed: %s"
 msgstr "重启失败：%s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:433
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:439
 msgid "Restart scheduled."
 msgstr "重启已安排。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:419
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:425
 msgid "Restart the Tailscale service now?"
 msgstr "立即重启 Tailscale 服务？"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:432
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:438
 msgid "Restarting Tailscale"
 msgstr "正在重启 Tailscale"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:871
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:877
 msgid ""
 "Select an exit node from the list. If enabled, Allow LAN Access is "
 "enabled implicitly."
@@ -646,10 +646,10 @@ msgid ""
 "restart to take effect."
 msgstr "选择 Tailscale 使用的防火墙后端。需要重启服务才能生效。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:596
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:610
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:622
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:631
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:602
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:616
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:628
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:637
 msgid "Service Status"
 msgstr "服务状态"
 
@@ -663,56 +663,56 @@ msgstr "为 Tailscale 守护进程设置自定义 MTU。留空则使用默认值
 msgid "Shields Up"
 msgstr "屏蔽入站连接"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:732
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:738
 msgid "Status"
 msgstr "状态"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1111
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1117
 msgid "Successfully logged out."
 msgstr "登出成功。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:598
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:604
 msgid "TAILSCALE NOT FOUND"
 msgstr "未找到 TAILSCALE 主程序"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:633
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:639
 msgid "TUN Mode"
 msgstr "TUN 模式"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:738
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:744
 msgid "TX"
 msgstr "发送"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:636
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:642
 msgid "Tailnet Name"
 msgstr "Tailnet 名称"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:849
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:855
 #: luci-app-tailscale-community/root/usr/share/luci/menu.d/luci-app-tailscale-community.json:1
 msgid "Tailscale"
 msgstr "Tailscale"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:561
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:567
 msgid "Tailscale Health Check: %s"
 msgstr "Tailscale 健康检查: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:734
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:740
 msgid "Tailscale IP"
 msgstr "Tailscale IP"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:634
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:640
 msgid "Tailscale IPv4"
 msgstr "Tailscale IPv4"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:635
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:641
 msgid "Tailscale IPv6"
 msgstr "Tailscale IPv6"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1062
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1068
 msgid "Tailscale Login"
 msgstr "Tailscale 登录"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:849
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:855
 msgid ""
 "Tailscale is a mesh VPN solution that makes it easy to connect your "
 "devices securely. This configuration page allows you to manage "
@@ -721,7 +721,7 @@ msgstr ""
 "Tailscale 是一个网状 VPN 解决方案，可以轻松地安全连接您的设备。此配置页面允许您在 OpenWrt 设备上管理 "
 "Tailscale 设置。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:673
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:679
 msgid "Tailscale status error"
 msgstr "Tailscale 状态异常"
 
@@ -729,17 +729,17 @@ msgstr "Tailscale 状态异常"
 msgid "Tailscale updated. Restart the service to activate the new version."
 msgstr "Tailscale 已更新。重启服务以启用新版本。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:906
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:912
 msgid ""
 "The Tailscale to WAN forwarding is what lets clients send their "
 "internet traffic through this device as an Exit Node."
 msgstr "正是 Tailscale 到 WAN 的转发，让客户端可以把上网流量经由此设备作为出口节点发出。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1064
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1070
 msgid "This can take up to 30 seconds."
 msgstr "此过程最多可能需要 30 秒。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1094
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1100
 msgid ""
 "This will disconnect this device from your Tailnet and require you to "
 "re-authenticate."
@@ -755,35 +755,35 @@ msgstr "等待防火墙重新加载超时"
 msgid "Timed out waiting for the update"
 msgstr "等待更新超时"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:997
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1003
 msgid ""
 "UDP port for the Peer Relay service. Open this port on your router "
 "firewall/NAT."
 msgstr "节点中继服务的 UDP 端口。需要在路由器的防火墙/NAT 上开放该端口。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:449
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:455
 msgid "Unavailable"
 msgstr "不可用"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:448
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:454
 msgid "Unknown"
 msgstr "未知"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:383
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:435
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:503
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:952
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1087
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1114
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:386
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:441
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:509
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:958
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1160
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1166
 msgid "Update"
 msgstr "更新"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:479
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:485
 msgid "Update Tailscale"
 msgstr "更新 Tailscale"
 
@@ -791,16 +791,16 @@ msgstr "更新 Tailscale"
 msgid "Update failed"
 msgstr "更新失败"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:383
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:386
 msgid "Update failed: %s"
 msgstr "更新失败：%s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:374
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:377
 msgid "Updating Tailscale"
 msgstr "正在更新 Tailscale"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:375
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:397
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:378
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:400
 msgid "Updating Tailscale. This can take a few minutes."
 msgstr "正在更新 Tailscale，可能需要几分钟。"
 
@@ -812,7 +812,7 @@ msgstr "正在更新 init 脚本..."
 msgid "Verifying new binaries..."
 msgstr "正在验证新的二进制文件..."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:632
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:638
 msgid "Version"
 msgstr "版本"
 
@@ -826,25 +826,25 @@ msgstr "启用后，将阻止来自 Tailscale 网络的所有入站连接。"
 msgid "When using the exit node, access to the local LAN is allowed."
 msgstr "使用出口节点时，允许访问本地局域网。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:919
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:925
 msgid ""
 "You have unapplied changes. Save & Apply them first so the firewall "
 "matches the form."
 msgstr "您有未应用的更改。请先保存并应用，让防火墙配置与表单保持一致。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:965
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:971
 msgid ""
 "[Important] Log in to the Tailscale admin console and manually enable "
 "\"Subnet Routes\" for this device."
 msgstr "【重要】登录 Tailscale 管理控制台，手动为此设备启用“子网路由”。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:988
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:994
 msgid ""
 "[Important] Step 3 cannot be done here: it needs your Tailscale "
 "account."
 msgstr "【重要】第 3 步无法在此完成：需要您的 Tailscale 账户。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:526
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:532
 msgid "ago"
 msgstr "前"
 
