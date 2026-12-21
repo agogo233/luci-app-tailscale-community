@@ -115,12 +115,12 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1188
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1190
 msgid "Check for Updates"
 msgstr ""
 
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:505
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1183
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1184
 msgid "Checking for updates..."
 msgstr ""
 
@@ -139,7 +139,7 @@ msgstr ""
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:561
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:673
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:864
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1152
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1153
 msgid "Collecting data ..."
 msgstr ""
 
@@ -185,7 +185,7 @@ msgstr ""
 msgid "Daemon MTU"
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1195
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1197
 msgid "Daemon Settings"
 msgstr ""
 
@@ -232,7 +232,7 @@ msgstr ""
 msgid "Disconnect from Tailscale and expire current node key."
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1168
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
 msgid "Download Mirror Prefix"
 msgstr ""
 
@@ -324,7 +324,7 @@ msgstr ""
 msgid "Failed to get login URL: %s"
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Failed to load logs: %s"
 msgstr ""
 
@@ -437,7 +437,7 @@ msgstr ""
 msgid "Leave blank for default Tailscale control plane."
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1156
 msgid "Loading logs"
 msgstr ""
 
@@ -473,7 +473,7 @@ msgid ""
 "connections stable."
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1176
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1177
 msgid "Must be an http(s):// prefix made of plain URL characters"
 msgstr ""
 
@@ -539,7 +539,7 @@ msgstr ""
 msgid "Operation"
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1170
 msgid ""
 "Optional accelerator prefix for the update download, e.g. "
 "https://ghfast.top/. Leave empty to download directly from GitHub."
@@ -589,7 +589,7 @@ msgstr ""
 msgid "RX"
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1147
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1148
 msgid "Refresh"
 msgstr ""
 
@@ -773,11 +773,11 @@ msgstr ""
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:958
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Unknown error"
 msgstr ""
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1166
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1167
 msgid "Update"
 msgstr ""
 
