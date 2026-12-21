@@ -128,12 +128,12 @@ msgstr ""
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1188
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1190
 msgid "Check for Updates"
 msgstr ""
 
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:505
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1183
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1184
 msgid "Checking for updates..."
 msgstr ""
 
@@ -154,7 +154,7 @@ msgstr ""
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:561
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:673
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:864
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1152
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1153
 msgid "Collecting data ..."
 msgstr "Recopilando datos..."
 
@@ -204,7 +204,7 @@ msgstr "Modo DNS"
 msgid "Daemon MTU"
 msgstr "MTU del demonio"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1195
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1197
 msgid "Daemon Settings"
 msgstr "Ajustes del demonio"
 
@@ -256,7 +256,7 @@ msgstr "Desactivado: solo el DNS del sistema."
 msgid "Disconnect from Tailscale and expire current node key."
 msgstr "Desconectar de Tailscale e invalidar la clave actual del nodo."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1168
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
 msgid "Download Mirror Prefix"
 msgstr ""
 
@@ -361,7 +361,7 @@ msgstr ""
 msgid "Failed to get login URL: %s"
 msgstr "No se pudo obtener la URL de inicio de sesión: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Failed to load logs: %s"
 msgstr "No se pudieron cargar los registros: %s"
 
@@ -483,7 +483,7 @@ msgstr ""
 "Déjelo en blanco para usar el plano de control predeterminado de "
 "Tailscale."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1156
 msgid "Loading logs"
 msgstr "Cargando registros"
 
@@ -521,7 +521,7 @@ msgstr ""
 "Se activan el enmascaramiento y el MSS Clamping (corrección de MTU) "
 "para mantener estables las conexiones."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1176
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1177
 msgid "Must be an http(s):// prefix made of plain URL characters"
 msgstr ""
 
@@ -589,7 +589,7 @@ msgstr ""
 msgid "Operation"
 msgstr "Operación"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1170
 msgid ""
 "Optional accelerator prefix for the update download, e.g. "
 "https://ghfast.top/. Leave empty to download directly from GitHub."
@@ -648,7 +648,7 @@ msgstr "EN EJECUCIÓN"
 msgid "RX"
 msgstr "RX"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1147
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1148
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -850,11 +850,11 @@ msgstr ""
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:958
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Unknown error"
 msgstr "Error desconocido"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1166
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1167
 msgid "Update"
 msgstr ""
 

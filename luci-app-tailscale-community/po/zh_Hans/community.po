@@ -115,12 +115,12 @@ msgstr "正在备份当前二进制文件..."
 msgid "Cancel"
 msgstr "取消"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1188
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1190
 msgid "Check for Updates"
 msgstr "检查更新"
 
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:505
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1183
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1184
 msgid "Checking for updates..."
 msgstr "正在检查更新..."
 
@@ -139,7 +139,7 @@ msgstr "点击获取此设备的登录 URL。"
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:561
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:673
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:864
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1152
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1153
 msgid "Collecting data ..."
 msgstr "正在收集数据..."
 
@@ -185,7 +185,7 @@ msgstr "DNS 模式"
 msgid "Daemon MTU"
 msgstr "守护进程 MTU"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1195
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1197
 msgid "Daemon Settings"
 msgstr "守护进程设置"
 
@@ -232,7 +232,7 @@ msgstr "已禁用：仅使用系统 DNS。"
 msgid "Disconnect from Tailscale and expire current node key."
 msgstr "从 Tailscale 断开连接并使当前节点密钥过期。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1168
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
 msgid "Download Mirror Prefix"
 msgstr "下载加速前缀"
 
@@ -324,7 +324,7 @@ msgstr "获取登录 URL 失败。您可以关闭此标签页。"
 msgid "Failed to get login URL: %s"
 msgstr "获取登录 URL 失败: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Failed to load logs: %s"
 msgstr "加载日志失败: %s"
 
@@ -437,7 +437,7 @@ msgstr "最新版本"
 msgid "Leave blank for default Tailscale control plane."
 msgstr "留空以使用默认的 Tailscale 控制平面。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1156
 msgid "Loading logs"
 msgstr "正在加载日志"
 
@@ -473,7 +473,7 @@ msgid ""
 "connections stable."
 msgstr "会启用伪装和 MSS Clamping (MTU 修复)，以保持连接稳定。"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1176
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1177
 msgid "Must be an http(s):// prefix made of plain URL characters"
 msgstr "必须是仅含普通 URL 字符的 http(s):// 前缀"
 
@@ -539,7 +539,7 @@ msgstr "OpenWrt 转发：通过dnsmasq转发MagicDNS（仅支持 ts.net域名）
 msgid "Operation"
 msgstr "操作"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1170
 msgid ""
 "Optional accelerator prefix for the update download, e.g. "
 "https://ghfast.top/. Leave empty to download directly from GitHub."
@@ -589,7 +589,7 @@ msgstr "正在运行"
 msgid "RX"
 msgstr "接收"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1147
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1148
 msgid "Refresh"
 msgstr "刷新"
 
@@ -775,11 +775,11 @@ msgstr "未知"
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:958
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1166
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1167
 msgid "Update"
 msgstr "更新"
 

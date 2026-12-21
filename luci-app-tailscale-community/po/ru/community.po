@@ -128,12 +128,12 @@ msgstr ""
 msgid "Cancel"
 msgstr "Отмена"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1188
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1190
 msgid "Check for Updates"
 msgstr ""
 
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:505
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1183
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1184
 msgid "Checking for updates..."
 msgstr ""
 
@@ -152,7 +152,7 @@ msgstr "Нажмите для получения URL входа для этог�
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:561
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:673
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:864
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1152
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1153
 msgid "Collecting data ..."
 msgstr "Сбор данных..."
 
@@ -202,7 +202,7 @@ msgstr "Режим DNS"
 msgid "Daemon MTU"
 msgstr "MTU демона"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1195
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1197
 msgid "Daemon Settings"
 msgstr "Настройки демона"
 
@@ -251,7 +251,7 @@ msgstr "Отключено: только системный DNS."
 msgid "Disconnect from Tailscale and expire current node key."
 msgstr "Отключиться от Tailscale и сделать недействительным текущий ключ узла."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1168
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
 msgid "Download Mirror Prefix"
 msgstr ""
 
@@ -354,7 +354,7 @@ msgstr "Не удалось получить URL входа. Вы можете �
 msgid "Failed to get login URL: %s"
 msgstr "Не удалось получить URL входа: %s"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Failed to load logs: %s"
 msgstr "Не удалось загрузить журналы: %s"
 
@@ -477,7 +477,7 @@ msgstr ""
 "Оставьте пустым для использования по умолчанию плоскости управления "
 "Tailscale."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1155
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1156
 msgid "Loading logs"
 msgstr "Загрузка журналов"
 
@@ -515,7 +515,7 @@ msgstr ""
 "Включены маскарадинг и MSS Clamping (исправление MTU) для поддержания "
 "стабильности соединений."
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1176
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1177
 msgid "Must be an http(s):// prefix made of plain URL characters"
 msgstr ""
 
@@ -583,7 +583,7 @@ msgstr ""
 msgid "Operation"
 msgstr "Операция"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1169
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1170
 msgid ""
 "Optional accelerator prefix for the update download, e.g. "
 "https://ghfast.top/. Leave empty to download directly from GitHub."
@@ -642,7 +642,7 @@ msgstr "ЗАПУЩЕНО"
 msgid "RX"
 msgstr "Принято"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1147
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1148
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -841,11 +841,11 @@ msgstr ""
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:958
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1093
 #: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1120
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1161
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1162
 msgid "Unknown error"
 msgstr "Неизвестная ошибка"
 
-#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1166
+#: luci-app-tailscale-community/htdocs/luci-static/resources/view/tailscale.js:1167
 msgid "Update"
 msgstr ""
 
