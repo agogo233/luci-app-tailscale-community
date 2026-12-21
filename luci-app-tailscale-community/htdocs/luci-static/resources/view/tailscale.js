@@ -1144,7 +1144,8 @@ return view.extend({
 			return container;
 		};
 
-		const refreshLogsBtn = s.taboption('logs', form.Button, '_refresh_logs', _('Refresh'));
+		const refreshLogsBtn = s.taboption('logs', form.Button, '_refresh_logs', '');
+		refreshLogsBtn.inputtitle = _('Refresh');
 		refreshLogsBtn.inputstyle = 'action';
 		refreshLogsBtn.onclick = function() {
 			const display = document.getElementById('tailscale_logs_display');
@@ -1185,7 +1186,8 @@ return view.extend({
 			return container;
 		};
 
-		const checkUpdateBtn = s.taboption('update', form.Button, '_check_update', _('Check for Updates'));
+		const checkUpdateBtn = s.taboption('update', form.Button, '_check_update', '');
+		checkUpdateBtn.inputtitle = _('Check for Updates');
 		checkUpdateBtn.inputstyle = 'action';
 		checkUpdateBtn.onclick = function() {
 			return loadUpdateInfo(document.getElementById('tailscale_update_display'));
